@@ -1,0 +1,27 @@
+# Yours, never ours
+.env
+*.env
+!.env.example
+docker-compose.override.yml
+Caddyfile
+*nginx.conf
+traefik*.yml
+certs/
+backups/
+data/
+*.sqlite
+*.sqlite-*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+
+# Mac leftovers
+.DS_Store
+._*

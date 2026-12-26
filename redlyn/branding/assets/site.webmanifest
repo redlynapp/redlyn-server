@@ -1,0 +1,11 @@
+{
+  "name": "Redlyn",
+  "short_name": "Redlyn",
+  "icons": [
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ],
+  "theme_color": "#EFF1F2",
+  "background_color": "#EFF1F2",
+  "display": "browser"
+}

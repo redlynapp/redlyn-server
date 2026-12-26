@@ -1,0 +1,11 @@
+# Only what the image needs goes to Docker. Keys, backups and certificates never do.
+*
+!requirements.lock
+!alembic.ini
+!LICENSE
+!redlyn/
+**/__pycache__/
+**/*.pyc
+# Hidden twins a Mac leaves when it copies files to a NAS.
+**/._*
+**/.DS_Store

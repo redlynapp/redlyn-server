@@ -1,0 +1,19 @@
+# Run Redlyn at home: cp .env.example .env, edit it, then `docker compose up -d`.
+services:
+  redlyn:
+    build: .
+    image: redlyn-server:1.0.0
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      # Put HTTPS in front (Caddy, Traefik...). The phone only talks to the server over HTTPS.
+      # Only this machine can reach 8080: Docker's published ports skip the host firewall, and
+      # a client reaching it directly would skip the proxy. A proxy on another machine: publish
+      # on that network's address instead, or drop `ports:` and share a Docker network.
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - redlyn-data:/data
+
+volumes:
+  # The database (redlyn.sqlite) and uploaded files. Back this up.
+  redlyn-data:

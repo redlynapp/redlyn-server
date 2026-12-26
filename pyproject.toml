@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redlyn-server"
+version = "1.0.0"
+description = "The Redlyn server: mileage, trips and garage data for the Redlyn iPhone app."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Bruce Works LLC" }]
+# Direct dependencies are pinned here; requirements.lock pins everything for the Docker image.
+dependencies = [
+    "fastapi==0.143.0",
+    "uvicorn==0.54.0",
+    "sqlalchemy==2.1.4",
+    "alembic==1.20.0",
+    "argon2-cffi==25.1.0",
+    "pydantic==2.14.1",
+    "python-multipart==0.0.32",
+    # AI sorting, manual Q&A and receipt reading. Features use redlyn/core/ai.py.
+    "anthropic==2.3.0",
+    "openai==3.41.0",
+    # Outbound HTTP (NHTSA vPIC and recalls, Resend). The maintained fork of httpx, and the one
+    # the Anthropic SDK, the MCP SDK and Starlette's TestClient use. Use redlyn/core/http.py.
+    "httpx2==2.16.0",
+    # APNs HTTP/2 and ES256 provider tokens (also used by StoreKit).
+    "h2==4.4.1",
+    "PyJWT[crypto]==2.15.1",
+    # Also: saved AI keys, Tesla tokens and PKCE verifiers encrypted at rest.
+    "cryptography==50.0.2",
+    # The Claude connector: Streamable HTTP MCP server at /mcp.
+    "mcp==2.3.0",
+    # StoreKit 2 transaction JWS and App Store Server Notifications V2 verification.
+    "app-store-server-library==3.1.2",
+    # PDFs: the maintenance report and the mileage log (reportlab), reading owner's manuals (pypdf).
+    "reportlab==5.1.0",
+    "pypdf==6.21.4",
+    # Receipt photos: resize for Claude, and decode iPhone HEIC/HEIF (pi-heif is decode-only).
+    "pillow==13.0.0",
+    "pi-heif==1.4.0",
+    # Time zone data for zoneinfo on hosts without the system database.
+    "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest==9.1.1",
+    "hypothesis==6.170.13",
+]
+dev = [
+    "ruff==0.17.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["redlyn*"]
+
+[tool.setuptools.package-data]
+"redlyn.migrations" = ["script.py.mako"]
+# The brand fonts the PDFs embed (SIL Open Font License; the license texts ship beside them).
+"redlyn.reports" = ["fonts/*.ttf", "fonts/*.txt"]
+# Connector/browser artwork and OFL web fonts; also copied by Docker's COPY redlyn.
+"redlyn.branding" = ["assets/*", "assets/fonts/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning:redlyn.*"]
